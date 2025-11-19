@@ -1,0 +1,10 @@
+#!/usr/bin/env ruby
+
+require_relative '../lib/client_search'
+
+begin
+  ClientSearch::CLI.run(ARGV)
+rescue StandardError => e
+  warn "Error: #{e.message}"
+  exit 1
+end
