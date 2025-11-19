@@ -1,19 +1,21 @@
+# frozen_string_literal: true
+
 module ClientSearch
   class CLI
-    DEFAULT_FILE = "data/clients.json"
+    DEFAULT_FILE = 'data/clients.json'
 
     def self.run(args)
       command = args.shift
       case command
-      when "search"
-        query = args.join(" ")
+      when 'search'
+        query = args.join(' ')
         run_search(query)
-      when "duplicates"
+      when 'duplicates'
         run_duplicates
       else
-        puts "Available options:"
-        puts "  client_search search [name]"
-        puts "  client_search duplicates"
+        puts 'Available options:'
+        puts '  client_search search [name]'
+        puts '  client_search duplicates'
       end
     end
 
@@ -26,10 +28,10 @@ module ClientSearch
       results = SearchService.new(clients).by_name(query)
 
       if results.empty?
-        puts "No clients found"
+        puts 'No clients found'
       else
         results.each do |result|
-          puts "[#{result["id"]}] - #{result["full_name"]} — #{result["email"]}"
+          puts "[#{result['id']}] - #{result['full_name']} — #{result['email']}"
         end
       end
     end
@@ -39,12 +41,12 @@ module ClientSearch
       dupes = DuplicateFinderService.new(clients).duplicates
 
       if dupes.empty?
-        puts "No duplicate emails found"
+        puts 'No duplicate emails found'
       else
-        puts "Duplicate emails found:"
+        puts 'Duplicate emails found:'
         dupes.each do |email, list|
           puts email
-          list.each { |client| puts "  [#{client["id"]}] - #{client["full_name"]}" }
+          list.each { |client| puts "  [#{client['id']}] - #{client['full_name']}" }
         end
       end
     end

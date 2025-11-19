@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "json"
+require 'json'
 
 module ClientSearch
   class JsonLoader
@@ -9,7 +9,7 @@ module ClientSearch
 
       JSON.parse(File.read(file_path))
     rescue JSON::ParserError
-      raise "Invalid JSON file"
+      raise 'Invalid JSON file'
     end
   end
 end
