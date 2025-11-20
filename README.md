@@ -6,9 +6,9 @@ Ruby CLI tool to search clients by name and  identify duplicate emails.
 ## Setup and Usage
     rbenv install # will install ruby version from.ruby-version
     bundle install
-    chomd +x bin/client_search
-    bin/client_finder search "john"
-    bin/client_finder duplicates
+    chmod +x bin/client_search
+    bin/client_search search "john"
+    bin/client_search duplicates
 
 ## Assumptions and Decisions Made
 
