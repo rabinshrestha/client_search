@@ -28,7 +28,7 @@ module ClientSearch
       results = SearchService.new(clients).by_name(query)
 
       if results.empty?
-        puts 'No clients found'
+        puts 'No client found'
       else
         results.each do |result|
           puts "[#{result['id']}] - #{result['full_name']} — #{result['email']}"
