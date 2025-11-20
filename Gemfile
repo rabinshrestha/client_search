@@ -3,3 +3,5 @@
 source 'https://rubygems.org'
 
 gem 'rspec', '~> 3.13'
+gem 'sinatra', '~> 3.0'
+gem 'webrick', '~> 1.8'

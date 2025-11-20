@@ -1,7 +1,14 @@
 GEM
   remote: https://rubygems.org/
   specs:
+    base64 (0.3.0)
     diff-lcs (1.6.2)
+    mustermann (3.0.4)
+      ruby2_keywords (~> 0.0.1)
+    rack (2.2.21)
+    rack-protection (3.2.0)
+      base64 (>= 0.1.0)
+      rack (~> 2.2, >= 2.2.4)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
@@ -15,12 +22,22 @@ GEM
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
     rspec-support (3.13.6)
+    ruby2_keywords (0.0.5)
+    sinatra (3.2.0)
+      mustermann (~> 3.0)
+      rack (~> 2.2, >= 2.2.4)
+      rack-protection (= 3.2.0)
+      tilt (~> 2.0)
+    tilt (2.6.1)
+    webrick (1.9.1)
 
 PLATFORMS
   arm64-darwin-23
 
 DEPENDENCIES
   rspec (~> 3.13)
+  sinatra (~> 3.0)
+  webrick (~> 1.8)
 
 BUNDLED WITH
    2.4.13
