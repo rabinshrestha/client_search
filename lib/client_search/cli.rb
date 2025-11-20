@@ -25,7 +25,7 @@ module ClientSearch
 
     def self.run_search(query)
       clients = load_clients
-      results = SearchService.new(clients).by_name(query)
+      results = SearchService.new(clients).by_field(query)
 
       if results.empty?
         puts 'No client found'
